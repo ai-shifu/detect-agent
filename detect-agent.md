@@ -1,6 +1,6 @@
 # detect-agent.md
 
-Version: **0.1.14** · Evidence reviewed: **2026-11-23** · License: **MIT**
+Version: **0.1.15** · Evidence reviewed: **2026-12-12** · License: **MIT**
 
 ## Purpose and instructions for implementing agents
 
@@ -148,8 +148,9 @@ First match wins within each stage. A runtime marker always wins over a context
 hint. Claude Cowork precedes Claude Code; Grok Bot and Grok Build precede their
 Cursor or Claude compatibility markers; Cursor CLI precedes the generic Cursor
 editor hint. The command-environment markers for Devin, Instinct, Lingguang,
-DeepSeek Harness, Today and Tasks in Gemini follow the CLI markers, so a nested
-agent CLI's own marker wins over these inherited command-environment markers.
+DeepSeek Harness, Today, Tasks in Gemini and TeleAgent follow the CLI markers, so
+a nested agent CLI's own marker wins over these inherited command-environment
+markers.
 Other simultaneous runtime markers use the documented table order. The order is
 an implementation policy, not a claim about arbitrary nested-agent ancestry.
 
@@ -198,6 +199,7 @@ where the marker information came from; it is not a probability score.
 | 36 | `deepseek-harness` | DeepSeek Harness | non-empty `DSH_SHELL` | public-source / static-distribution |
 | 37 | `today` | Today | non-empty `TODAY_ENV` | reported-shell (task-command sandbox) |
 | 38 | `gemini-tasks` | Tasks in Gemini | non-empty `GEMINI_WORKSPACE_DIR` | reported-shell (macOS task-command sandbox) |
+| 39 | `teleagent` | TeleAgent | non-empty `TELEAGENT_CLIENT` | static-distribution (macOS desktop) |
 
 Important boundaries:
 
@@ -317,6 +319,23 @@ Important boundaries:
   injection guarantee or coverage across other versions and launch paths.
   Match only non-empty `TODAY_ENV`. Ignore `TODAY_SKILL_DIR` and other
   `TODAY_` configuration variables.
+- TeleAgent's [official product page](https://www.teleai.com.cn/product/teleagent)
+  establishes its identity, not an environment-variable contract. Non-empty
+  `TELEAGENT_CLIENT` is based on a static inspection of the macOS desktop build
+  (3.2.0, Electron) on 2026-12-12. The desktop launcher passes
+  `TELEAGENT_CLIENT` to its engine process, and commands run by the engine
+  inherit it; a live command through that build's command tool showed the name
+  non-empty, while a fresh login shell and the inspected user shell startup
+  files had none. The same build's integrated human terminal deliberately drops
+  names matching the `teleagent_`, `teleai_`, `super_agent_` and `ais_` prefixes
+  before spawning a shell, so the marker distinguishes engine-run commands from
+  that human terminal. This scoped observation does not establish a vendor-wide
+  injection guarantee or cover the web, mobile or cloud interfaces, other
+  desktop builds, Windows or Linux packages, or every command path. Match
+  presence only; do not infer identity from a `TELEAGENT_` prefix, and ignore
+  configuration or path names such as `TELEAGENT_DATA_DIR`,
+  `TELEAGENT_CONFIG_DIR`, `SUPER_AGENT_APP_VERSION`, `TELEAI_MEMORY_ROOT` and
+  `XINGCHEN_MEMORY_DIR`.
 - Tasks in Gemini (formerly Gemini Spark, distinct from `gemini-cli`) uses
   non-empty `GEMINI_WORKSPACE_DIR`, based on a redacted observation of the
   Gemini macOS desktop app (version 1.147.6.1557) task-command sandbox on
@@ -368,7 +387,7 @@ not a bit-for-bit reproduction of any one upstream library.
 
 ## 6. Canonical IDs and declaration-only products
 
-The runtime and context tables together define 43 unique canonical IDs.
+The runtime and context tables together define 44 unique canonical IDs.
 Also recognize the following two IDs **only when explicitly declared**:
 
 | Canonical ID | Product | Reference |
@@ -377,7 +396,7 @@ Also recognize the following two IDs **only when explicitly declared**:
 | `sandbase-harness` | SandBase Harness | [Official repository](https://github.com/sandbaseai/sandbase-harness) |
 
 No automatic marker is asserted for those two products in this version.
-The complete catalog therefore has **45 IDs**. Explicit declaration also works
+The complete catalog therefore has **46 IDs**. Explicit declaration also works
 for every product in the runtime and context tables.
 
 ### Product metadata
@@ -406,6 +425,7 @@ later-review table below, which use their own date:
 | `gemini-tasks` | 2026-11-23 |
 | `muse-code` | 2026-11-20 |
 | `rork` | 2026-11-20 |
+| `teleagent` | 2026-12-12 |
 
 | Canonical ID | Product | Description (en) | Description (zh-CN) | Official source |
 | --- | --- | --- | --- | --- |
@@ -449,6 +469,7 @@ later-review table below, which use their own date:
 | `roo-code` | Roo Code | Roo Code gives you a whole dev team of AI agents in your code editor. | 在代码编辑器中为你提供一整支 AI Agent 开发团队。 | [GitHub About](https://github.com/RooCodeInc/Roo-Code) |
 | `rork` | Rork | AI app builder that turns a chat description into a native iPhone, Android or web app, runs it in a cloud simulator and publishes it to app stores or the web. | AI 应用构建平台，可根据对话描述生成原生 iPhone、Android 或 Web 应用，在云端模拟器中运行并发布到应用商店或网页。 | [Website](https://rork.com/) |
 | `sandbase-harness` | SandBase Harness | Local-first, self-hosted AI agent runtime and MCP bridge with sandboxed sessions, memory, credentials, audit/replay, and a local Console. | 以本地为先、可自行托管的 AI Agent 运行时与 MCP 桥接，提供沙箱会话、记忆、凭据、审计回放和本地控制台。 | [GitHub About](https://github.com/sandbaseai/sandbase-harness) |
+| `teleagent` | TeleAgent | China Telecom's self-developed AI office assistant that plans and executes tasks and delivers documents, spreadsheets, presentations, research reports and lightweight applications. | 中国电信自研的 AI 办公助手，可自动规划并执行任务，交付文档、表格、演示文稿、调研报告和轻量应用。 | [Website](https://www.teleai.com.cn/product/teleagent) |
 | `today` | Today | AI personal assistant with long-term memory that plans, remembers, and helps manage work and life across channels. | 具备长期记忆的 AI 个人助手，可规划、记忆并帮助管理跨渠道的工作与生活。 | [Website](https://today.ai) |
 | `trae` | TRAE | AI coding environment combining an assisted IDE with an autonomous agent for planning, implementing, and delivering software. | 融合 AI 辅助 IDE 与自主编程 Agent 的开发环境，可规划、实现并交付软件。 | [Website](https://www.trae.ai/blog/trae_work_0609) |
 | `vtcode` | VT Code | VT Code is an open-source Rust terminal coding agent. | VT Code 是使用 Rust 开发的开源终端编程 Agent。 | [GitHub About](https://github.com/vinhnx/VTCode) |
@@ -622,6 +643,13 @@ All values below are synthetic, except fixed product/sentinel constants.
 | `GEMINI_WORKSPACE_DIR="synthetic-workspace"` | `(gemini-tasks, runtime-marker)` |
 | `GEMINI_WORKSPACE_DIR="synthetic-workspace"`, `GEMINI_CLI="1"` | `(gemini-cli, runtime-marker)` |
 | `GEMINI_API_KEY="synthetic-key"` | `(null, none)` |
+| `TELEAGENT_CLIENT="synthetic-client"` | `(teleagent, runtime-marker)` |
+| `TELEAGENT_CLIENT="0"` | `(teleagent, runtime-marker)` |
+| `TELEAGENT_CLIENT="false"` | `(teleagent, runtime-marker)` |
+| `TELEAGENT_CLIENT=""` | `(null, none)` |
+| `TELEAGENT_DATA_DIR="synthetic-dir"` | `(null, none)` |
+| `TELEAGENT_CLIENT="synthetic-client"`, `CODEX_THREAD_ID="synthetic-thread"` | `(codex, runtime-marker)` |
+| `AI_AGENT="TeleAgent"` | `(teleagent, declared)` |
 
 The supplementary [`conformance/cases.json`](conformance/cases.json) is portable
 input/output data, not another source of rules. The optional `env_name_case`
@@ -676,7 +704,9 @@ contributions are not claims of upstream acceptance or deployed availability.
   particular injection path. It does not establish every shell/interface.
 - **static-distribution**: independently inspected installed macOS packages:
   WorkBuddy 5.8.3, Grok Bot 0.71.2, QwenWorkCN 1.3.1, DeepSeek Harness
-  0.2.1-rc.5. The propagation review was static; no vendor agent was launched.
+  0.2.1-rc.5, TeleAgent 3.2.0. The propagation review was static; no vendor agent
+  was launched, except TeleAgent's own command tool for the name-only live check
+  recorded above.
   QwenWork's new product marker was confirmed on local/host paths, not ordinary
   VM/QXC guest shells.
 - **reported-shell**: user-provided shell observations on 2026-10-16 for Cue,

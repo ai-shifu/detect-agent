@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.15 — 2026-12-12
+
+- Add `teleagent` (TeleAgent) as the lowest-priority runtime rule at priority
+  39, using non-empty `TELEAGENT_CLIENT`, based on a static inspection of the
+  macOS desktop build 3.2.0: the launcher passes the client marker to its engine
+  and engine-run commands inherit it, while the integrated human terminal strips
+  `teleagent_`, `teleai_`, `super_agent_` and `ais_` names before spawning a
+  shell. Add product metadata, synthetic positive, empty/zero/whitespace
+  boundary, configuration-only negative, declaration, coexistence and
+  match-matrix regressions.
+
 ## 0.1.14 — 2026-11-23
 
 - Add `gemini-tasks` (Tasks in Gemini) as a lowest-priority runtime rule at
