@@ -4236,6 +4236,16 @@
       }
     },
     {
+      "name": "runtime teleagent accepts false",
+      "env": {
+        "TELEAGENT_CLIENT": "false"
+      },
+      "expected": {
+        "agent_id": "teleagent",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
       "name": "runtime teleagent accepts whitespace",
       "env": {
         "TELEAGENT_CLIENT": " "

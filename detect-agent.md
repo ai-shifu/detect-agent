@@ -645,6 +645,7 @@ All values below are synthetic, except fixed product/sentinel constants.
 | `GEMINI_API_KEY="synthetic-key"` | `(null, none)` |
 | `TELEAGENT_CLIENT="synthetic-client"` | `(teleagent, runtime-marker)` |
 | `TELEAGENT_CLIENT="0"` | `(teleagent, runtime-marker)` |
+| `TELEAGENT_CLIENT="false"` | `(teleagent, runtime-marker)` |
 | `TELEAGENT_CLIENT=""` | `(null, none)` |
 | `TELEAGENT_DATA_DIR="synthetic-dir"` | `(null, none)` |
 | `TELEAGENT_CLIENT="synthetic-client"`, `CODEX_THREAD_ID="synthetic-thread"` | `(codex, runtime-marker)` |
