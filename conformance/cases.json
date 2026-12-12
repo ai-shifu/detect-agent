@@ -1,5 +1,5 @@
 {
-  "spec_version": "0.1.14",
+  "spec_version": "0.1.15",
   "cases": [
     {
       "name": "empty environment",
@@ -4213,6 +4213,113 @@
       "expected": {
         "agent_id": null,
         "evidence": "none"
+      }
+    },
+    {
+      "name": "runtime teleagent client marker",
+      "env": {
+        "TELEAGENT_CLIENT": "synthetic-client"
+      },
+      "expected": {
+        "agent_id": "teleagent",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
+      "name": "runtime teleagent accepts zero",
+      "env": {
+        "TELEAGENT_CLIENT": "0"
+      },
+      "expected": {
+        "agent_id": "teleagent",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
+      "name": "runtime teleagent accepts whitespace",
+      "env": {
+        "TELEAGENT_CLIENT": " "
+      },
+      "expected": {
+        "agent_id": "teleagent",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
+      "name": "runtime teleagent empty client",
+      "env": {
+        "TELEAGENT_CLIENT": ""
+      },
+      "expected": {
+        "agent_id": null,
+        "evidence": "none"
+      }
+    },
+    {
+      "name": "teleagent configuration names only",
+      "env": {
+        "TELEAGENT_DATA_DIR": "synthetic-dir",
+        "TELEAGENT_CONFIG_DIR": "synthetic-config",
+        "SUPER_AGENT_APP_VERSION": "synthetic-version",
+        "TELEAI_MEMORY_ROOT": "synthetic-memory",
+        "XINGCHEN_MEMORY_DIR": "synthetic-memory"
+      },
+      "expected": {
+        "agent_id": null,
+        "evidence": "none"
+      }
+    },
+    {
+      "name": "teleagent coexists with codex",
+      "env": {
+        "TELEAGENT_CLIENT": "synthetic-client",
+        "CODEX_THREAD_ID": "synthetic-thread"
+      },
+      "expected": {
+        "agent_id": "codex",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
+      "name": "teleagent coexists with claude code",
+      "env": {
+        "TELEAGENT_CLIENT": "synthetic-client",
+        "CLAUDECODE": "1"
+      },
+      "expected": {
+        "agent_id": "claude-code",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
+      "name": "teleagent follows gemini tasks",
+      "env": {
+        "TELEAGENT_CLIENT": "synthetic-client",
+        "GEMINI_WORKSPACE_DIR": "synthetic-workspace"
+      },
+      "expected": {
+        "agent_id": "gemini-tasks",
+        "evidence": "runtime-marker"
+      }
+    },
+    {
+      "name": "teleagent declaration",
+      "env": {
+        "AI_AGENT": "TeleAgent"
+      },
+      "expected": {
+        "agent_id": "teleagent",
+        "evidence": "declared"
+      }
+    },
+    {
+      "name": "teleagent versioned declaration",
+      "env": {
+        "AI_AGENT": "teleagent@3.2.0"
+      },
+      "expected": {
+        "agent_id": "teleagent",
+        "evidence": "declared"
       }
     }
   ]
